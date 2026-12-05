@@ -1,0 +1,13 @@
+{
+  "name": "level-ai-gateway",
+  "version": "6.10.5",
+  "private": true,
+  "description": "Server-side AI gateway for LEVEL",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check script.js && node --check level-core.js && node --check server.js && node scripts/test-flow-integration.mjs && node flow-dataset/scripts/validate.mjs && node scripts/test-library-total.mjs && node scripts/test-muscle-map.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

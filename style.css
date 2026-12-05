@@ -1,0 +1,676 @@
+:root{--bg:#11151c;--card:#1b222d;--card2:#232c39;--line:#364150;--text:#f3f5f8;--muted:#aab4c2;--orange:#ff7a1a;--orange-soft:rgba(255,122,26,0.15);--orange-border:rgba(255,122,26,0.5);--red:#c0392b;--green:#45c58a}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 8% 12%,rgba(255,122,26,.10),transparent 38%),radial-gradient(ellipse at 92% 76%,rgba(255,122,26,.065),transparent 34%),repeating-linear-gradient(155deg,transparent 0 54px,rgba(255,122,26,.065) 55px 57px,transparent 58px 112px),repeating-linear-gradient(25deg,transparent 0 112px,rgba(255,122,26,.035) 113px 115px,transparent 116px 180px);
+  background-attachment:fixed;
+  min-height:100vh;
+  color:var(--text);
+  font:15px system-ui,-apple-system,Segoe UI,sans-serif;
+  overscroll-behavior-y:none;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;background:var(--orange);color:#171717;font-weight:750;transition:transform .1s,opacity .2s}
+button:active{transform:scale(0.97)}
+button.secondary{background:var(--orange);color:#171717;opacity:0.85}
+button.danger{background:var(--red);color:#fff}
+button.smallbtn{width:auto;padding:8px 12px;margin:0;font-size:13px;border-radius:8px}
+
+.wrap{max-width:760px;margin:auto;padding:18px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-size:25px;font-weight:900;letter-spacing:3px}
+.brand span{color:var(--orange)}
+.tag{color:var(--muted);font-size:12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card.hero{background:linear-gradient(130deg,#21170f,#171b24 65%,#101c34);border-color:#47301e}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.tile b{display:block;font-size:19px;margin:4px 0}
+.section{font-size:17px;font-weight:800;margin:22px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.big{font-size:30px;font-weight:850}
+.orange{color:var(--orange)}
+.metric{font-size:12px;color:var(--muted);letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+p{line-height:1.45;margin:8px 0}
+h1{font-size:25px;font-weight:850;margin:16px 0 18px}
+h2{font-size:19px;font-weight:800;margin:16px 0 10px}
+h3{font-size:16px;font-weight:750;margin:8px 0}
+.pill{display:inline-block;background:#292f3a;border-radius:99px;padding:5px 9px;font-size:12px;color:#cbd3df}
+.notice{font-size:12px;color:#f5c28e;background:#2a2119;padding:10px;border-radius:10px;margin-top:8px}
+.empty{color:var(--muted);padding:14px;text-align:center}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#151c26;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px;margin:0}
+.page{display:none}.page.active{display:block;animation:fadeIn .2s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,21,28,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.navin{width:min(760px,100%);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;font-weight:600;border-radius:0;border:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button.active{color:var(--orange)}
+ .nav button span{font-size:20px}
+/* Активная вкладка: одинаково подсвечиваются и подпись, и сама иконка. */
+.nav button.active,
+.nav button[aria-current="page"]{color:var(--orange)!important}
+.nav button.active > span,
+.nav button[aria-current="page"] > span{
+  color:var(--orange)!important;
+  background:var(--orange-soft);
+  border:1px solid var(--orange-border);
+  border-radius:9px;
+  width:30px;
+  height:27px;
+  display:grid;
+  place-items:center;
+}
+.nav button.active > b,
+.nav button[aria-current="page"] > b{color:var(--orange)!important;font-weight:750}
+
+/* TRAININGS */
+.day-card{background:var(--orange-soft);border:1px solid var(--orange-border);border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.day-card:active{background:rgba(255,122,26,0.25)}
+.day-card b{font-size:16px}
+
+/* ИКОНКИ */
+.day-card .icon, .exercise-icon {
+  color: var(--orange) !important;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+.day-card .icon svg, .exercise-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor !important;
+}
+
+#workouts button:not(.danger), #day button:not(.danger), #exercise button:not(.danger), #library button:not(.danger) {
+  background:rgba(255,122,26,0.55);color:#fff;border:1px solid var(--orange-border);
+}
+
+/* CUSTOM MODAL */
+.custom-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(3px)}
+.custom-modal-overlay.open{display:flex}
+.custom-modal{background:var(--card);border:1px solid var(--orange-border);border-radius:18px;padding:20px;width:90%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.custom-modal h3{margin:0 0 10px;font-size:18px}
+.custom-modal input{margin-bottom:15px}
+.custom-modal-btns{display:flex;gap:10px;justify-content:flex-end}
+
+/* OVERLAYS */
+.overlay-modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:flex-start;justify-content:center;padding:16px;z-index:40;overflow-y:auto;backdrop-filter:blur(4px)}
+.overlay-modal.open{display:flex}
+.overlay-panel{width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border:1px solid var(--orange-border);border-radius:20px;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.8);margin:auto;animation:slideUp .3s ease-out}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.timer-big{font-size:64px;font-weight:900;text-align:center;color:var(--orange);padding:16px 0;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(255,122,26,0.3)}
+
+/* TECHNIQUE */
+.tech-svg{background:#151c26;border-radius:14px;padding:16px;margin:12px 0;display:flex;justify-content:center;border:1px solid var(--line);box-shadow:inset 0 0 20px rgba(0,0,0,0.5);overflow:hidden;position:relative;height:180px;align-items:center;}
+.tech-svg svg{width:100%;max-width:280px;height:auto;}
+.muscle-path{fill:rgba(255,122,26,0.6);stroke:var(--orange);stroke-width:2;animation:pulseMuscle 2s infinite}
+@keyframes pulseMuscle{0%,100%{opacity:0.6}50%{opacity:1}}
+.joint-circle{fill:#364150;stroke:#aab4c2;stroke-width:2}
+.bone-line{stroke:#e2e8f0;stroke-width:5;stroke-linecap:round}
+.equipment{stroke:#ff7a1a;stroke-width:6;stroke-linecap:round;fill:none}
+.tech-block{margin-bottom:16px}
+.tech-block-title{color:var(--orange);font-weight:bold;font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.tech-block ul, .tech-block ol{padding-left:20px;margin:0;line-height:1.6}
+.tech-block li{margin-bottom:4px}
+.tech-badge{background:var(--card2);border:1px solid var(--line);padding:4px 8px;border-radius:6px;font-size:12px;color:#cbd3df;display:inline-block;margin-right:6px;margin-bottom:6px}
+
+/* PICKER */
+.picker-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+.picker-item:active{background:#2a3545}
+.picker-item b{color:#fff;font-size:14px}
+
+/* MISC */
+.set-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:8px;margin-bottom:8px}
+.set-row b{text-align:center;color:var(--muted)}
+.session-banner{background:var(--orange);color:#111;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:bold}
+.session-banner button{background:#111;color:var(--orange);padding:6px 12px;font-size:12px}
+.bar{height:8px;background:#303744;border-radius:20px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:20px;transition:width .3s}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-20px);background:var(--orange);color:#171717;padding:12px 20px;border-radius:30px;z-index:100;opacity:0;transition:all .3s;font-size:14px;font-weight:bold;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* AI */
+.ai-fab{
+  position:fixed;
+  right:16px;
+  bottom:85px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--orange), #ff9d4d);
+  z-index:6;
+  box-shadow:0 8px 25px rgba(255,122,26,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  transition:transform 0.1s;
+}
+
+.ai-fab svg{
+  width:28px;
+  height:28px;
+  animation:aiGlow 3s ease-in-out infinite;
+  transform-origin:center;
+}
+
+@keyframes aiGlow{
+  0%, 100% { transform: scale(1) rotate(0deg); opacity:1; }
+  50% { transform: scale(1.1) rotate(8deg); opacity:0.9; }
+}
+
+.ai-fab:active{
+  transform:scale(0.92);
+}
+
+.ai-fab:active svg{
+  animation:none;
+}
+.ai-msg{padding:12px 16px;border-radius:16px;margin:8px 0;line-height:1.5;font-size:14px;max-width:90%;word-wrap:break-word}
+.ai-msg.bot{background:var(--card2);color:var(--text);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.ai-msg.user{background:var(--orange-soft);color:#fff;text-align:right;border:1px solid var(--orange-border);border-bottom-right-radius:4px;align-self:flex-end;margin-left:auto}
+.ai-messages{display:flex;flex-direction:column;max-height:60vh;overflow-y:auto;padding:8px 0}
+/* Красивая AI-иконка */
+.ai-fab {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-fab svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+  animation: aiPulse 3s ease-in-out infinite;
+}
+
+@keyframes aiPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.ai-fab:active svg {
+  animation: none;
+  transform: scale(0.9);
+}
+
+/* Доступность и небольшие экраны */
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+input[type="file"]{padding:9px;font-size:13px}
+@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.grid{gap:8px}.tile{padding:11px}.big{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* LEVEL CORE — central intelligence panel */
+.level-core-card{border-color:rgba(255,122,26,.55);background:linear-gradient(145deg,rgba(255,122,26,.10),rgba(24,31,42,.96) 52%,rgba(16,22,31,.98));box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.level-core-heading{align-items:flex-start}
+.level-core-kicker{font-size:10px;letter-spacing:1.8px;color:var(--orange);font-weight:850}
+.level-core-heading h2{margin:4px 0 0;font-size:20px}
+.level-core-status{font-size:10px;font-weight:850;letter-spacing:1px;padding:6px 9px;border:1px solid rgba(69,197,138,.35);border-radius:99px;color:var(--green);background:rgba(69,197,138,.09)}
+.level-core-summary{font-size:14px;line-height:1.5;margin:12px 0;color:var(--text)}
+.level-core-insights{display:grid;gap:8px;margin:10px 0}
+.level-core-insight{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;background:rgba(0,0,0,.16);font-size:13px;line-height:1.45}
+.level-core-insight.good{border-left-color:var(--green)}
+.level-core-insight.warn{border-left-color:#e7b45b}
+.level-core-actions{margin-top:12px}
+.level-core-actions .btn{flex:1;min-width:130px}
+.level-core-footnote{margin-top:10px;line-height:1.4}
+
+
+/* LEVEL 5.5 — autonomous agent console */
+.level-agent-console{margin-top:16px;padding:13px;border:1px solid rgba(255,122,26,.25);border-radius:14px;background:rgba(8,12,18,.34)}
+.level-agent-title h3{margin:3px 0 0;font-size:16px}
+.level-agent-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.level-agent-stat{padding:9px 8px;border-radius:10px;background:var(--card2);border:1px solid var(--line);min-width:0}
+.level-agent-stat span{display:block;color:var(--muted);font-size:10px;line-height:1.3}
+.level-agent-stat b{display:block;font-size:20px;margin-top:3px;color:var(--orange)}
+.level-agent-subhead{margin:13px 0 7px;align-items:center}
+.level-agent-subhead>b{font-size:13px}
+.level-agent-list,.level-agent-activity{display:grid;gap:7px}
+.level-agent-item{padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:12px;line-height:1.45}
+.level-agent-item strong{display:block;font-size:13px;margin-bottom:3px}
+.level-agent-item p{font-size:12px;margin:3px 0 8px;color:var(--muted)}
+.level-agent-item .row{gap:7px}
+.level-agent-item .btn{padding:7px 10px;font-size:11px}
+.level-agent-empty{padding:10px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:10px}
+.level-agent-event{font-size:11px;color:var(--muted);padding:6px 8px;border-left:2px solid var(--line);line-height:1.4}
+.level-agent-event b{color:var(--text);font-weight:650}
+.level-agent-toggle{display:flex;align-items:center;gap:8px;margin:5px 0 0;font-size:12px;color:var(--muted)}
+.level-agent-toggle input{width:18px;min-height:18px;height:18px;margin:0;accent-color:var(--orange)}
+.level-agent-settings{margin-top:8px}
+@media(max-width:380px){.level-agent-stats{gap:5px}.level-agent-stat{padding:8px 6px}.level-agent-stat span{font-size:9px}}
+
+/* LEVEL 5.7 — AI Agent task planner */
+#levelAgentTasks .level-agent-item{border-left:2px solid var(--orange)}
+#levelAgentTasks .btn{width:100%;margin-top:2px}
+.level-agent-title .pill{font-size:9px;letter-spacing:.5px}
+
+
+/* LEVEL 5.7 — dedicated AI command center */
+.nav button{flex:1;min-width:0;padding:8px 3px;font-size:10px}
+.nav button span{font-size:19px}
+.assistant-hero{position:relative;overflow:hidden;padding:20px 18px;margin:4px 0 14px;border:1px solid rgba(255,122,26,.35);border-radius:18px;background:linear-gradient(135deg,rgba(255,122,26,.16),rgba(24,31,42,.96) 55%,rgba(12,19,30,.98))}
+.assistant-hero:after{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-90px;border:1px solid rgba(255,122,26,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(255,122,26,.035),0 0 0 38px rgba(255,122,26,.025)}
+.assistant-hero h1{margin:5px 0 4px;font-size:28px;letter-spacing:1px}
+.assistant-hero p{max-width:520px;margin:0;color:var(--muted);font-size:13px}
+.assistant-orb{float:right;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:27px;color:#171717;background:linear-gradient(135deg,var(--orange),#ffb16f);box-shadow:0 0 28px rgba(255,122,26,.25)}
+.assistant-chat-card{border-color:rgba(255,122,26,.4)}
+.assistant-chat-heading{margin-bottom:10px}
+.assistant-chat-heading h2{margin:4px 0 0}
+.assistant-chat-heading .pill{font-size:9px;white-space:nowrap}
+.assistant-chat-card .ai-messages{max-height:48vh;min-height:180px;overflow-y:auto;padding:10px;background:rgba(5,9,15,.28);border:1px solid var(--line);border-radius:13px}
+.assistant-quick-actions{margin-top:10px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+.assistant-quick-actions .btn{flex:0 0 auto}
+.assistant-input-row{margin-top:9px;flex-wrap:nowrap}
+.assistant-image-btn{flex:0 0 46px;padding:10px}
+.assistant-input-row input:not([type=file]){min-width:0}
+.assistant-chat-hint{margin-top:8px;line-height:1.4}
+@media(max-width:420px){.nav button{font-size:9px;padding-left:1px;padding-right:1px}.nav button span{font-size:18px}.assistant-chat-heading .pill{display:none}.assistant-hero{padding:17px 14px}}
+
+
+/* LEVEL 5.8 — restrained AI tools in the existing fitness visual language */
+.assistant-hero{display:flex;align-items:center;gap:12px;padding:14px 15px;margin:4px 0 12px;border-color:var(--line);background:var(--card);box-shadow:none}
+.assistant-hero:after{display:none}
+.assistant-mark{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--orange-soft);border:1px solid var(--orange-border);color:var(--orange);font-size:19px}
+.assistant-hero-copy{flex:1;min-width:0}
+.assistant-hero h1{font-size:20px;letter-spacing:.2px;margin:2px 0}
+.assistant-hero p{font-size:12px;line-height:1.35}
+.assistant-version{font-size:10px;color:var(--muted);font-weight:650;letter-spacing:0}
+.assistant-status-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:99px;background:rgba(69,197,138,.08);border:1px solid rgba(69,197,138,.24);color:var(--green);font-size:10px}
+.assistant-status-pill i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.level-core-card{border-color:var(--line);background:var(--card);box-shadow:none}
+.level-core-heading h2{font-size:17px}
+.level-core-kicker{letter-spacing:1.1px}
+.level-core-summary{font-size:13px;margin:8px 0}
+.level-core-insight{background:var(--card2)}
+.assistant-details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.10);overflow:hidden}
+.assistant-details>summary{list-style:none;cursor:pointer;padding:12px 13px;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.assistant-details>summary::-webkit-details-marker{display:none}
+.assistant-details>summary:after{content:'＋';color:var(--orange);font-size:17px}
+.assistant-details[open]>summary:after{content:'−'}
+.details-hint{margin-left:auto;color:var(--muted);font-size:10px;font-weight:500}
+.assistant-details .level-agent-console{margin:0;padding:12px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.level-agent-stats{margin:8px 0}
+.level-agent-stat b{font-size:18px}
+.level-agent-subhead{margin:10px 0 6px}
+.level-agent-memory-item{display:flex;align-items:flex-start;gap:8px}
+.level-agent-memory-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.level-agent-memory-copy strong{font-size:11px;color:var(--orange);font-weight:700}
+.level-agent-memory-copy p{margin:3px 0 0;color:var(--text);font-size:12px}
+.level-agent-memory-item .btn{flex:0 0 auto;padding:5px 8px}
+.assistant-chat-card{border-color:var(--line)}
+.assistant-chat-card .ai-messages{background:rgba(0,0,0,.12)}
+.assistant-chat-heading h2{font-size:17px}
+.assistant-tool-btn{flex:0 0 42px;width:42px;padding:9px 5px;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.assistant-send-btn{flex:0 0 42px;width:42px;padding:9px}
+.assistant-tool-btn.listening{background:var(--orange-soft);border-color:var(--orange);color:var(--orange);animation:voicePulse 1s ease-in-out infinite}
+@keyframes voicePulse{50%{box-shadow:0 0 0 4px rgba(255,122,26,.12)}}
+.assistant-voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;min-height:26px}
+.assistant-voice-toggle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-size:11px;white-space:nowrap}
+.assistant-voice-toggle input{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--orange)}
+.assistant-voice-row .small{flex:1;min-width:100px;font-size:10px}
+.assistant-stop-voice{padding:5px 8px;font-size:10px}
+@media(max-width:420px){.assistant-hero{padding:12px}.assistant-status-pill{font-size:9px}.assistant-chat-card .ai-messages{min-height:160px}.assistant-voice-row{gap:6px}}
+
+/* LEVEL 6.0 — analytics, goals, nutrition and recovery */
+/* LEVEL 6.1 — exercise library and workout tools */
+.level-summary-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.level-summary-card .tile b{font-size:18px;overflow-wrap:anywhere}
+.goal-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px}
+.nutrition-target-row{margin:8px 0}
+.meal-line{padding:7px 0;border-bottom:1px solid var(--line)}
+.meal-line:last-child{border-bottom:0}
+
+/* LEVEL 6.1 — компактная библиотека упражнений */
+.library-heading{align-items:center;margin:10px 0 14px}.library-heading h1{margin:3px 0 0}.library-tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px}.library-tools select{min-width:0;padding:10px}.library-groups{display:flex;gap:7px;overflow-x:auto;padding:12px 0 5px;scrollbar-width:thin}.library-chip{flex:0 0 auto;background:var(--card2);color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.library-chip.active{background:var(--orange-soft);border-color:var(--orange);color:#fff}.library-result-head{margin:6px 0 9px}.text-button{background:transparent!important;color:var(--orange)!important;padding:5px 8px!important;font-size:12px;border:0!important}.library-list{display:grid;gap:8px}.exercise-list-card{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:13px;padding:12px!important}.exercise-list-card:active{border-color:var(--orange)!important}.exercise-card-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--orange-soft);color:var(--orange);font-size:19px;flex:0 0 auto}.exercise-card-copy{display:grid;gap:3px;min-width:0;flex:1}.exercise-card-copy b{font-size:14px}.exercise-card-copy small{font-size:11px;color:var(--muted);line-height:1.35}.exercise-card-progress{color:#d8a16f!important}.exercise-card-arrow{font-size:23px;color:var(--muted)}
+.exercise-visual-card,.anatomy-card,.exercise-progress-card{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px;margin:10px 0}.exercise-motion{height:165px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,rgba(255,122,26,.08),transparent 70%);border-radius:12px;margin-top:6px}.exercise-motion svg{height:155px;max-width:100%;width:auto}.motion-body{fill:#526174;stroke:#aab4c2;stroke-width:2}.motion-limb{fill:none;stroke:#aab4c2;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.motion-highlight{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round;opacity:.8}.motion-guide{fill:none;stroke:#f0c35b;stroke-width:3;stroke-dasharray:5 5;animation:guidePulse 1.8s infinite}.motion-figure{transform-origin:100px 130px;animation:motionBob 2.4s ease-in-out infinite}@keyframes motionBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}@keyframes guidePulse{0%,100%{opacity:.35}50%{opacity:1}}
+.anatomy-legend{display:flex;gap:15px;flex-wrap:wrap;margin:9px 0;font-size:11px;color:var(--muted)}.anatomy-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.primary-dot{background:#e74c3c}.secondary-dot{background:#f0c34e}#exerciseAnatomyView{display:flex;justify-content:center;align-items:center;min-height:260px;background:radial-gradient(ellipse at center,rgba(255,255,255,.035),transparent 72%);border-radius:12px}.anatomy-svg{height:265px;max-width:100%;width:auto;overflow:visible}.anatomy-base{fill:#384454;stroke:#78889c;stroke-width:2}.anatomy-limb{fill:none;stroke:#384454;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}.muscle-region{fill:#586779;stroke:#9aa8b8;stroke-width:1.2;opacity:.8;transition:fill .2s,opacity .2s}.muscle-region.primary{fill:#e74c3c;stroke:#ff8c80;opacity:1;filter:drop-shadow(0 0 4px rgba(231,76,60,.28));animation:musclePulse 2.2s ease-in-out infinite}.muscle-region.secondary{fill:#e6b93f;stroke:#ffe28a;opacity:1;filter:drop-shadow(0 0 4px rgba(240,195,78,.22))}@keyframes musclePulse{0%,100%{opacity:.82}50%{opacity:1}}.projection-switch{display:flex;justify-content:center;gap:7px;margin-top:10px}.projection-switch .library-chip{padding:7px 12px}.muscle-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.muscle-summary>div,.exercise-progress-card .grid>div{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0}.muscle-summary small,.exercise-progress-card small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.muscle-summary b{font-size:12px;line-height:1.4}.exercise-description{padding:3px 2px}.exercise-description p{font-size:13px;color:#d9e0e9}.exercise-instruction{margin-top:9px}.exercise-instruction>b,.exercise-tip>b{font-size:13px;color:var(--orange)}.exercise-instruction ol{margin:5px 0;padding-left:20px;font-size:12px;line-height:1.5;color:#d9e0e9}.exercise-instruction li{margin:3px 0}.exercise-tip{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:9px 10px;background:rgba(255,122,26,.07);border-left:2px solid var(--orange);border-radius:8px;font-size:12px;line-height:1.4}.exercise-tip b{min-width:70px}.exercise-tip span{color:#d9e0e9}.exercise-progress-card .grid{margin:10px 0}.exercise-progress-card .grid b{font-size:15px}.exercise-history-mini{display:grid;gap:5px;margin-top:8px}.exercise-history-mini>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:11px}.exercise-history-mini span{color:var(--muted)}.exercise-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.exercise-actions .btn{font-size:12px;padding:10px 8px}.exercise-form-panel textarea{resize:vertical;min-height:70px}.exercise-form-panel label{margin-top:9px}.collection-list{display:grid;gap:8px;margin-top:12px}.collection-row,.replacement-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:11px}.collection-row>div,.replacement-row>div{display:grid;gap:3px;min-width:0}.collection-row small,.replacement-row small{font-size:11px;color:var(--muted)}.replacement-row{margin:8px 0}.replacement-row b{font-size:13px}.exercise-form-panel{max-height:calc(100vh - 32px)}
+@media(max-width:390px){.library-tools{grid-template-columns:1fr}.muscle-summary{grid-template-columns:1fr 1fr}.exercise-actions{grid-template-columns:1fr 1fr}.anatomy-svg{height:245px}}
+/* Library controls keep the neutral card style despite the legacy page button rule. */
+#library .library-chip{background:var(--card2)!important;color:var(--muted)!important;border:1px solid var(--line)!important}
+#library .library-chip.active{background:var(--orange-soft)!important;color:#fff!important;border-color:var(--orange)!important}
+#library .exercise-list-card{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+#library .text-button{background:transparent!important;color:var(--orange)!important;border:0!important}
+
+/* Anatomy projection refinements: side view uses a true profile silhouette. */
+.anatomy-svg{height:270px;max-width:100%;width:auto;display:block}
+.anatomy-side .anatomy-base{fill:#394858;stroke:#8392a5;stroke-width:2.2}
+.anatomy-side .anatomy-limb{stroke:#394858;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.anatomy-side .muscle-region{stroke:#d2d9e2;stroke-width:1.1;opacity:.95}
+.anatomy-svg .muscle-region.primary{fill:#e74c3c;stroke:#ff9a8f;opacity:1}
+.anatomy-svg .muscle-region.secondary{fill:#e6b93f;stroke:#ffe28a;opacity:1}
+#exerciseAnatomyView{min-height:285px;overflow:hidden}
+
+/* Additional movement patterns used by the full exercise library. */
+.motion-equipment,.motion-press-bar{transform-box:view-box}
+.motion-type-extension .motion-forearm-left{transform-origin:88px 76px;animation:extendLeft 1.8s ease-in-out infinite}
+.motion-type-extension .motion-forearm-right{transform-origin:152px 76px;animation:extendRight 1.8s ease-in-out infinite}
+.motion-type-hinge .motion-leg-left,.motion-type-hinge .motion-leg-right{animation:hingeLegs 2.2s ease-in-out infinite}
+@keyframes extendLeft{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(42deg)}}
+@keyframes extendRight{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-42deg)}}
+@keyframes hingeLegs{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* LEVEL 6.1.2 — exercise motion SVG: explicit paint styles prevent black/default SVG fills. */
+.exercise-motion{min-height:178px;height:auto;padding:8px 4px;}
+.exercise-motion .exercise-motion-svg{display:block;width:min(100%,310px);height:170px;max-width:100%;overflow:visible;}
+.exercise-motion-svg .motion-floor{fill:none;stroke:#526174;stroke-width:2;stroke-linecap:round;}
+.exercise-motion-svg .motion-body-fill{fill:#718096;stroke:#c4ceda;stroke-width:1.8;stroke-linejoin:round;}
+.exercise-motion-svg .motion-skin{fill:#9aa8b8;stroke:#d5dde6;stroke-width:1.8;}
+.exercise-motion-svg .motion-limb-line{fill:none;stroke:#c4ceda;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;}
+.exercise-motion-svg .motion-joint{fill:#f0c35b;stroke:#fff0bd;stroke-width:1.4;}
+.exercise-motion-svg .motion-detail{fill:none;stroke:#344254;stroke-width:1.5;}
+.exercise-motion-svg .motion-highlight-line{fill:none;stroke:#e74c3c;stroke-width:4;stroke-linecap:round;opacity:.95;}
+.exercise-motion-svg .motion-equipment,.exercise-motion-svg .motion-equipment-base{fill:none;stroke:#ff9a45;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.exercise-motion-svg .motion-equipment-base{stroke:#718096;stroke-width:5;}
+.exercise-motion-svg .motion-press-bar{transform-box:fill-box;transform-origin:center;animation:motionBarPress 1.9s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-press .motion-arm-left{transform-box:view-box;transform-origin:105px 99px;animation:motionPressLeft 1.9s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-press .motion-arm-right{transform-box:view-box;transform-origin:130px 99px;animation:motionPressRight 1.9s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-curl .motion-forearm-left{transform-box:view-box;transform-origin:88px 76px;animation:motionCurlLeft 1.8s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-curl .motion-forearm-right{transform-box:view-box;transform-origin:152px 76px;animation:motionCurlRight 1.8s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-raise .motion-arm-left{transform-box:view-box;transform-origin:105px 49px;animation:motionRaiseLeft 2s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-raise .motion-arm-right{transform-box:view-box;transform-origin:135px 49px;animation:motionRaiseRight 2s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-row .motion-arm-left{transform-box:view-box;transform-origin:105px 49px;animation:motionRowLeft 1.9s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-row .motion-arm-right{transform-box:view-box;transform-origin:135px 49px;animation:motionRowRight 1.9s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-squat .motion-torso-head{transform-box:view-box;transform-origin:120px 92px;animation:motionSquatTorso 2.2s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-squat .motion-leg-left,.exercise-motion-svg.motion-type-squat .motion-leg-right{transform-box:view-box;transform-origin:120px 95px;animation:motionSquatLegs 2.2s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-hinge .motion-torso-head{transform-box:view-box;transform-origin:120px 92px;animation:motionHingeTorso 2.3s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-cardio .motion-leg-left{transform-box:view-box;transform-origin:108px 93px;animation:motionCardioLeft .75s ease-in-out infinite alternate;}
+.exercise-motion-svg.motion-type-cardio .motion-leg-right{transform-box:view-box;transform-origin:132px 93px;animation:motionCardioRight .75s ease-in-out infinite alternate;}
+.exercise-motion-svg.motion-type-cardio .motion-arm-left{transform-box:view-box;transform-origin:105px 50px;animation:motionCardioArmLeft .75s ease-in-out infinite alternate;}
+.exercise-motion-svg.motion-type-cardio .motion-arm-right{transform-box:view-box;transform-origin:135px 50px;animation:motionCardioArmRight .75s ease-in-out infinite alternate;}
+.exercise-motion-svg.motion-type-core .motion-core-body{transform-box:view-box;transform-origin:100px 115px;animation:motionCore 2s ease-in-out infinite;}
+.exercise-motion-svg.motion-type-calf .motion-figure{animation:motionCalf 1.7s ease-in-out infinite;}
+@keyframes motionBarPress{0%,100%{transform:translateY(13px)}50%{transform:translateY(-5px)}}
+@keyframes motionPressLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes motionPressRight{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
+@keyframes motionCurlLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-75deg)}}
+@keyframes motionCurlRight{0%,100%{transform:rotate(0)}50%{transform:rotate(75deg)}}
+@keyframes motionRaiseLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-52deg)}}
+@keyframes motionRaiseRight{0%,100%{transform:rotate(0)}50%{transform:rotate(52deg)}}
+@keyframes motionRowLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes motionRowRight{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes motionSquatTorso{0%,100%{transform:translateY(0)}50%{transform:translateY(12px) rotate(5deg)}}
+@keyframes motionSquatLegs{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes motionHingeTorso{0%,100%{transform:rotate(0)}50%{transform:rotate(24deg)}}
+@keyframes motionCardioLeft{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes motionCardioRight{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes motionCardioArmLeft{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes motionCardioArmRight{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes motionCore{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+@keyframes motionCalf{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+
+/* The replacement picker is a true second-level modal and must sit above the technique card. */
+#techModal{z-index:40;}
+#exerciseReplaceModal{z-index:80;align-items:center;padding:12px;}
+#exerciseReplaceModal .overlay-panel{width:min(540px,100%);max-height:min(78dvh,680px);margin:auto;overscroll-behavior:contain;}
+#exerciseReplacementList{max-height:58dvh;overflow-y:auto;padding-right:2px;}
+.replacement-open{overflow:hidden;}
+
+/* Anatomy base contours and landmarks make highlighted muscle areas easier to locate. */
+.anatomy-svg .anatomy-base{fill:#354457;stroke:#a3b0bf;stroke-width:1.5;stroke-linejoin:round;}
+.anatomy-svg .anatomy-landmark{fill:none;stroke:#91a0b2;stroke-width:1.2;stroke-linecap:round;opacity:.62;}
+.anatomy-svg .muscle-region{stroke:#d0d8e2;stroke-width:1.35;opacity:.98;}
+.anatomy-svg .muscle-region.primary{fill:#e74c3c;stroke:#ffb0a7;stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(231,76,60,.35));}
+.anatomy-svg .muscle-region.secondary{fill:#e6b93f;stroke:#ffe7a1;stroke-width:1.5;filter:drop-shadow(0 0 3px rgba(240,195,78,.25));}
+@media(prefers-reduced-motion:reduce){.exercise-motion-svg *{animation:none!important;}}
+.muscle-chip-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.muscle-name-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.045);font-size:11px;line-height:1.25;color:#e2e8f0}
+.muscle-name-chip i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 7px}
+.muscle-name-chip.primary-chip i{background:#e74c3c;box-shadow:0 0 5px rgba(231,76,60,.45)}
+.muscle-name-chip.secondary-chip i{background:#e6b93f;box-shadow:0 0 5px rgba(230,185,63,.35)}
+.exercise-motion-svg.motion-type-calf .motion-leg-left,.exercise-motion-svg.motion-type-calf .motion-leg-right{transform-box:view-box;transform-origin:120px 145px;animation:motionCalf 1.7s ease-in-out infinite;}
+
+
+/* LEVEL 6.2 — distinct movement presets and simple playback controls */
+.exercise-motion-svg{display:block;width:min(100%,340px);height:190px;overflow:visible}
+.exercise-motion-svg .motion-floor path{fill:none;stroke:#4a586a;stroke-width:2;stroke-linecap:round}
+.exercise-motion-svg .motion-body-fill{fill:#718096;stroke:#d2dae4;stroke-width:1.7;stroke-linejoin:round}
+.exercise-motion-svg .motion-skin{fill:#aab6c5;stroke:#e1e7ef;stroke-width:1.5}
+.exercise-motion-svg .motion-limb-line{fill:none;stroke:#c6d0dc;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.exercise-motion-svg .motion-detail{fill:none;stroke:#3c4a5d;stroke-width:1.4}
+.exercise-motion-svg .motion-joint{fill:#f0c35b;stroke:#fff0bd;stroke-width:1.3}
+.exercise-motion-svg .motion-equipment,.exercise-motion-svg .motion-equipment-base,.exercise-motion-svg .motion-bar{fill:none;stroke:#ff9a45;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.exercise-motion-svg .motion-equipment-base{stroke:#68788d;stroke-width:5}
+.exercise-motion-svg .motion-equipment-wheel{fill:none;stroke:#ff9a45;stroke-width:3}
+.exercise-motion-svg .motion-paused *{animation-play-state:paused!important}
+.exercise-motion-svg.motion-paused *{animation-play-state:paused!important}
+.motion-controls{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.motion-controls .library-chip{min-width:112px;padding:7px 12px;font-size:11px}
+.motion-caption{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.anatomy-caption{font-size:10px;line-height:1.4;color:var(--muted);text-align:center;margin-top:7px}
+.exercise-mistake{border-left-color:#e6b93f;background:rgba(230,185,63,.07)}
+
+/* Each family animates the joint or body segment that drives the movement. */
+.motion-family-bench .motion-bar{transform-box:fill-box;transform-origin:center;animation:m62Bar 1.9s ease-in-out infinite}
+.motion-family-bench .motion-bench-arm-left{transform-box:view-box;transform-origin:108px 105px;animation:m62BenchArm 1.9s ease-in-out infinite}
+.motion-family-bench .motion-bench-arm-right{transform-box:view-box;transform-origin:140px 105px;animation:m62BenchArm 1.9s ease-in-out infinite}
+.motion-family-overhead .motion-arm-left{transform-box:view-box;transform-origin:114px 48px;animation:m62Overhead 2s ease-in-out infinite}.motion-family-overhead .motion-arm-right{transform-box:view-box;transform-origin:138px 48px;animation:m62Overhead 2s ease-in-out infinite}
+.motion-family-pushup .motion-push-body{transform-box:view-box;transform-origin:120px 145px;animation:m62Pushup 1.8s ease-in-out infinite}
+.motion-family-pull .motion-pull-body{transform-box:view-box;transform-origin:126px 120px;animation:m62Pullup 2s ease-in-out infinite}
+.motion-family-row .motion-row-arms{transform-box:view-box;transform-origin:120px 55px;animation:m62Row 1.9s ease-in-out infinite}
+.motion-family-fly .motion-arm-left{transform-box:view-box;transform-origin:114px 48px;animation:m62FlyLeft 2s ease-in-out infinite}
+.motion-family-fly .motion-arm-right{transform-box:view-box;transform-origin:138px 48px;animation:m62FlyRight 2s ease-in-out infinite}
+.motion-family-curl .motion-forearm-left{transform-box:view-box;transform-origin:94px 75px;animation:m62CurlLeft 1.8s ease-in-out infinite}
+.motion-family-curl .motion-forearm-right{transform-box:view-box;transform-origin:158px 75px;animation:m62CurlRight 1.8s ease-in-out infinite}
+.motion-family-triceps .motion-forearm-left,.motion-family-triceps .motion-forearm-right{transform-box:view-box;transform-origin:94px 75px;animation:m62Triceps 1.8s ease-in-out infinite}
+.motion-family-squat .motion-body,.motion-family-squat .motion-leg-left,.motion-family-squat .motion-leg-right{transform-box:view-box;transform-origin:126px 95px;animation:m62Squat 2.2s ease-in-out infinite}
+.motion-family-lunge .motion-leg-left{transform-box:view-box;transform-origin:111px 128px;animation:m62LungeA 2.2s ease-in-out infinite}
+.motion-family-lunge .motion-leg-right{transform-box:view-box;transform-origin:142px 128px;animation:m62LungeB 2.2s ease-in-out infinite}
+.motion-family-hinge .motion-torso{transform-box:view-box;transform-origin:126px 90px;animation:m62Hinge 2.2s ease-in-out infinite}
+.motion-family-legpress .motion-legpress-body{transform-box:view-box;transform-origin:145px 120px;animation:m62LegPress 2s ease-in-out infinite}
+.motion-family-legextension .motion-lower-leg{transform-box:view-box;transform-origin:143px 117px;animation:m62LegExt 1.8s ease-in-out infinite}
+.motion-family-legcurl .motion-lower-leg{transform-box:view-box;transform-origin:143px 117px;animation:m62LegCurl 1.8s ease-in-out infinite}
+.motion-family-bridge .motion-bridge-body{transform-box:view-box;transform-origin:115px 145px;animation:m62Bridge 1.9s ease-in-out infinite}
+.motion-family-core .motion-core-body{transform-box:view-box;transform-origin:70px 130px;animation:m62Crunch 1.9s ease-in-out infinite}
+.motion-family-twist .motion-core-body{transform-box:view-box;transform-origin:120px 110px;animation:m62Twist 2s ease-in-out infinite}
+.motion-family-deadbug .motion-core-legs{transform-box:view-box;transform-origin:130px 125px;animation:m62Deadbug 2s ease-in-out infinite}
+.motion-family-climber .motion-core-legs{transform-box:view-box;transform-origin:130px 125px;animation:m62Climber .8s ease-in-out infinite alternate}
+.motion-family-calf .motion-animated{transform-box:view-box;transform-origin:126px 166px;animation:m62Calf 1.7s ease-in-out infinite}
+.motion-family-bike .motion-pedals{transform-box:view-box;transform-origin:125px 125px;animation:m62Pedal 1.5s linear infinite}
+.motion-family-cardio .motion-leg-left,.motion-family-walk .motion-leg-left{transform-box:view-box;transform-origin:126px 95px;animation:m62WalkA .85s ease-in-out infinite alternate}
+.motion-family-cardio .motion-leg-right,.motion-family-walk .motion-leg-right{transform-box:view-box;transform-origin:126px 95px;animation:m62WalkB .85s ease-in-out infinite alternate}
+.motion-family-jump .motion-animated{transform-box:view-box;transform-origin:126px 160px;animation:m62Jump .75s ease-in-out infinite}
+.motion-family-rower .motion-rower-seat{transform-box:view-box;transform-origin:115px 145px;animation:m62Rower 2s ease-in-out infinite}
+.motion-family-shrug .motion-torso{animation:m62Shrug 1.8s ease-in-out infinite}
+.motion-family-abduction .motion-leg-left,.motion-family-abduction .motion-leg-right{transform-box:view-box;transform-origin:126px 95px;animation:m62Abduction 2s ease-in-out infinite}
+.motion-family-kickback .motion-leg-right{transform-box:view-box;transform-origin:142px 128px;animation:m62Kickback 1.9s ease-in-out infinite}
+.motion-family-pullover .motion-pullover-arms{transform-box:view-box;transform-origin:124px 105px;animation:m62Pullover 2s ease-in-out infinite}
+@keyframes m62Bar{0%,100%{transform:translateY(13px)}50%{transform:translateY(-8px)}}
+@keyframes m62BenchArm{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+@keyframes m62Overhead{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
+@keyframes m62Pushup{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes m62Pullup{0%,100%{transform:translateY(7px)}50%{transform:translateY(-10px)}}
+@keyframes m62Row{0%,100%{transform:translateX(0)}50%{transform:translateX(13px)}}
+@keyframes m62FlyLeft{0%,100%{transform:rotate(-36deg)}50%{transform:rotate(26deg)}}
+@keyframes m62FlyRight{0%,100%{transform:rotate(36deg)}50%{transform:rotate(-26deg)}}
+@keyframes m62CurlLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-72deg)}}
+@keyframes m62CurlRight{0%,100%{transform:rotate(0)}50%{transform:rotate(72deg)}}
+@keyframes m62Triceps{0%,100%{transform:rotate(0)}50%{transform:rotate(48deg)}}
+@keyframes m62Squat{0%,100%{transform:translateY(0)}50%{transform:translateY(9px) scaleY(.97)}}
+@keyframes m62LungeA{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes m62LungeB{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes m62Hinge{0%,100%{transform:rotate(0)}50%{transform:rotate(23deg)}}
+@keyframes m62LegPress{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes m62LegExt{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@keyframes m62LegCurl{0%,100%{transform:rotate(0)}50%{transform:rotate(48deg)}}
+@keyframes m62Bridge{0%,100%{transform:translateY(5px)}50%{transform:translateY(-12px)}}
+@keyframes m62Crunch{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes m62Twist{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes m62Deadbug{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+@keyframes m62Climber{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes m62Calf{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+@keyframes m62Pedal{to{transform:rotate(360deg)}}
+@keyframes m62WalkA{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes m62WalkB{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes m62Jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes m62Rower{0%,100%{transform:translateX(0)}50%{transform:translateX(-13px)}}
+@keyframes m62Shrug{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes m62Abduction{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes m62Kickback{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
+@keyframes m62Pullover{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.exercise-motion-svg *{animation:none!important}}
+
+.motion-family-raise .motion-arm-left{transform-box:view-box;transform-origin:114px 48px;animation:m62RaiseLeft 1.9s ease-in-out infinite}
+.motion-family-raise .motion-arm-right{transform-box:view-box;transform-origin:138px 48px;animation:m62RaiseRight 1.9s ease-in-out infinite}
+.motion-preset-frontRaise.motion-family-raise .motion-arm-left{animation-name:m62FrontRaiseLeft}
+.motion-preset-frontRaise.motion-family-raise .motion-arm-right{animation-name:m62FrontRaiseRight}
+.motion-family-dip .motion-dip-body{transform-box:view-box;transform-origin:129px 110px;animation:m62Dip 1.9s ease-in-out infinite}
+.motion-family-plank .motion-core-body{transform-box:view-box;transform-origin:70px 130px;animation:m62Plank 2.8s ease-in-out infinite}
+@keyframes m62RaiseLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(-48deg)}}
+@keyframes m62RaiseRight{0%,100%{transform:rotate(0)}50%{transform:rotate(48deg)}}
+@keyframes m62FrontRaiseLeft{0%,100%{transform:rotate(0)}50%{transform:rotate(58deg)}}
+@keyframes m62FrontRaiseRight{0%,100%{transform:rotate(0)}50%{transform:rotate(-58deg)}}
+@keyframes m62Dip{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes m62Plank{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+
+
+/* LEVEL 6.3 — полноценный тренировочный процесс */
+.workout-dashboard{margin-top:10px;background:linear-gradient(145deg,rgba(255,122,26,.11),var(--card) 65%)}
+.workout-dashboard-grid{margin:12px 0 8px}
+.workout-dashboard-grid small{display:block;color:var(--muted);font-size:11px}
+.workout-dashboard-grid b{display:block;font-size:20px;margin-top:3px}
+.workout-last-line{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.session-banner{gap:10px}
+.session-banner-sub{font-size:11px;font-weight:600;opacity:.75;margin-top:3px}
+.session-progress-card{background:var(--card);border:1px solid var(--orange-border);border-radius:14px;padding:13px;margin:8px 0 12px}
+.session-progress-card .bar{height:9px;margin:10px 0 7px}
+.session-progress-card small{color:var(--muted);font-size:11px}
+.order-btn{min-width:34px;padding:7px 9px!important}
+.workout-history-card{border-left:3px solid var(--orange)}
+.workout-history-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
+@media(max-width:390px){.order-btn{padding:7px!important}.day-card{padding:12px}.day-card .row{gap:3px!important}}
+
+
+/* LEVEL 6.4.0 — учебная траектория и разбор фаз движения */
+.exercise-motion-svg .motion-trajectory{opacity:0;transition:opacity .2s ease;pointer-events:none}
+.exercise-motion-svg .motion-trajectory path{fill:none;stroke:#f0c35b;stroke-width:3;stroke-linecap:round;stroke-dasharray:5 6;filter:drop-shadow(0 0 3px rgba(240,195,91,.45));animation:levelPathDash 1.3s linear infinite}
+.exercise-motion-svg .motion-trajectory circle{fill:#f0c35b;stroke:#fff0bd;stroke-width:1.5;opacity:.9}
+.exercise-motion-svg:not(.trajectory-hidden) .motion-trajectory{opacity:.95}
+.exercise-motion-svg.trajectory-hidden .motion-trajectory{opacity:0}
+.exercise-motion-svg.motion-slow *{animation-duration:3.6s!important;animation-timing-function:ease-in-out!important}
+@keyframes levelPathDash{to{stroke-dashoffset:-22}}
+.motion-note{font-size:11px;line-height:1.4;color:var(--muted);margin:5px 2px 0}
+.technique-phases-card{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
+.technique-phases{display:grid;gap:10px;margin-top:12px}
+.technique-phase{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.phase-number{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,122,26,.13);color:var(--orange);font-size:12px;font-weight:800}
+.technique-phase b{font-size:13px;display:block;margin:1px 0 3px}
+.technique-phase p{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+.motion-controls{display:flex;flex-wrap:wrap;gap:7px}
+.motion-controls .library-chip{font-size:11px;padding:7px 9px}
+@media(prefers-reduced-motion:reduce){.exercise-motion-svg .motion-trajectory path{animation:none!important}.exercise-motion-svg.motion-slow *{animation:none!important}}
+
+/* LEVEL 6.5 — restrained interactive 3D preview */
+.exercise-motion-3d{position:relative;min-height:190px;background:radial-gradient(ellipse at 50% 58%,rgba(255,138,50,.075),transparent 66%)}
+.exercise-motion-3d #exercise3DCanvas{display:block;width:100%;height:190px;touch-action:none;cursor:grab;outline:none}
+.exercise-motion-3d #exercise3DCanvas:active{cursor:grabbing}
+.exercise-motion-3d .legacy-motion{display:none}
+.motion-drag-hint{position:absolute;right:9px;bottom:5px;font-size:9px;color:var(--muted);opacity:.75;pointer-events:none}
+.exercise-motion-3d+.motion-controls{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.exercise-motion-3d #exercise3DCanvas{animation:none}}
+.exercise-motion-3d{height:205px;min-height:205px}
+.exercise-motion-3d #exercise3DCanvas{height:190px}
+
+/* LEVEL 6.7: compact interactive muscle explorer */
+.muscle-name-chip{cursor:pointer;font:inherit;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);color:inherit;padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.muscle-name-chip:focus-visible,.muscle-explore-list button:focus-visible{outline:2px solid var(--accent,#ff8a32);outline-offset:2px}
+.muscle-explore-result{margin:10px 0 14px;padding:11px 12px;border:1px solid rgba(255,138,50,.24);border-radius:12px;background:rgba(255,138,50,.045)}
+.muscle-explore-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.muscle-explore-list{display:flex;flex-wrap:wrap;gap:7px}
+
+
+/* LEVEL 6.8.0 — минималистичная анатомия */
+.model-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+.model-toggle{display:flex;gap:5px;flex-wrap:wrap}
+.model-toggle .library-chip{font-size:10px;padding:6px 9px;opacity:.76}
+.model-toggle .library-chip.active{opacity:1;border-color:rgba(255,138,50,.5);color:var(--orange);background:rgba(255,138,50,.09)}
+.anatomy-details{margin:9px 0;background:transparent;border:1px solid var(--line);border-radius:12px;padding:0 11px}
+.anatomy-details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;cursor:pointer}
+.anatomy-details>summary::-webkit-details-marker{display:none}
+.anatomy-details>summary:after{content:'＋';color:var(--orange);font-size:15px}
+.anatomy-details[open]>summary:after{content:'−'}
+.anatomy-details-content{padding:0 0 10px}
+.anatomy-details .anatomy-legend,.anatomy-details .anatomy-caption{font-size:10px;opacity:.78}
+.exercise-visual-card .motion-note{display:none}
+@media(max-width:390px){.model-toolbar{align-items:flex-start}.model-toggle .library-chip{font-size:9px;padding:6px 7px}}
+
+/* LEVEL 6.9.3 — exercise-specific movement stage (replaces generic upright pseudo-3D figure) */
+.exercise-motion-accurate{height:210px;min-height:210px;padding:8px 4px;background:radial-gradient(ellipse at 50% 58%,rgba(255,138,50,.055),transparent 68%);}
+.exercise-motion-accurate .exercise-motion-svg{display:block;width:min(100%,350px);height:190px;max-width:100%;overflow:visible;}
+.exercise-motion-accurate .motion-body-fill{fill:#59697d;stroke:#b7c3d0;stroke-width:2;stroke-linejoin:round;}
+.exercise-motion-accurate .motion-limb-line{stroke:#b9c5d2;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;}
+.exercise-motion-accurate .motion-skin{fill:#9eacbc;stroke:#d5dde6;stroke-width:1.7;}
+.exercise-motion-accurate .motion-equipment,.exercise-motion-accurate .motion-equipment-base,.exercise-motion-accurate .motion-bar{stroke:#ff8a32;}
+.exercise-motion-accurate .motion-trajectory{opacity:0;transition:opacity .18s ease;}
+.exercise-motion-accurate .exercise-motion-svg:not(.trajectory-hidden) .motion-trajectory{opacity:.9;}
+.exercise-motion-accurate .exercise-motion-svg.motion-paused *{animation-play-state:paused!important;}
+.exercise-motion-accurate .exercise-motion-svg.motion-slow *{animation-duration:3.8s!important;}
+/* Restrained anatomy palette: muted body, subtle coral primary and warm amber assisting muscles. */
+.anatomy-svg .anatomy-base{fill:#303d4d;stroke:#718196;stroke-width:1.35;stroke-linejoin:round;}
+.anatomy-svg .muscle-region{fill:#46566a;stroke:#8292a6;stroke-width:1.1;opacity:.95;filter:none;}
+.anatomy-svg .muscle-region.primary{fill:#d96b5d;stroke:#ef9b90;stroke-width:1.25;filter:none;}
+.anatomy-svg .muscle-region.secondary{fill:#c49a4b;stroke:#e3c17d;stroke-width:1.2;filter:none;}
+.anatomy-svg .anatomy-landmark{stroke:#718196;opacity:.5;}
+
+
+/* LEVEL 6.10.0 — Flow exercise dataset player */
+.flow-library-note{display:grid;gap:3px;margin:2px 0 10px;padding:10px 12px;border:1px solid rgba(255,122,26,.24);border-radius:11px;background:rgba(255,122,26,.055)}
+.flow-library-note b{font-size:12px;color:var(--orange)}
+.flow-library-note span{font-size:10px;line-height:1.4;color:var(--muted)}
+.flow-source-badge{display:inline-flex;align-items:center;gap:4px;margin-left:5px;padding:2px 6px;border:1px solid rgba(255,122,26,.24);border-radius:99px;color:var(--orange);font-size:9px;font-weight:800;vertical-align:1px}
+.flow-animation-player{height:205px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;margin-top:6px;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.055),rgba(0,0,0,.12) 72%);border:1px solid rgba(255,255,255,.045)}
+.flow-animation-player img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;}
+.flow-animation-empty{height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:18px;color:var(--muted);background:var(--card2);border-radius:12px;border:1px dashed var(--line)}
+.flow-animation-empty b{color:var(--text);font-size:13px}
+.flow-animation-empty span{font-size:11px;line-height:1.45;max-width:300px}
+.flow-source-caution{margin-top:9px;padding:9px 10px;border-left:2px solid #d9a44e;border-radius:8px;background:rgba(217,164,78,.07);font-size:11px;line-height:1.45;color:var(--muted)}
+.flow-instruction-label{color:var(--orange)!important}
+.exercise-card-copy .flow-card-meta{color:var(--orange)!important}
+@media(prefers-reduced-motion:reduce){.flow-animation-player img{animation:none!important;transition:none!important}}
+.library-more{width:100%;margin:4px 0 12px}
+
+
+/* LEVEL MUSCLE MAP — concept 04 integration */
+.level-muscle-map{padding:14px 10px 11px!important;background:radial-gradient(ellipse at 50% 65%,rgba(255,122,26,.075),transparent 66%),linear-gradient(145deg,#141518,#0c0d0f)!important;border:1px solid rgba(255,122,26,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.22)}
+.muscle-map-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.muscle-map-head>div{display:grid;gap:3px}.muscle-map-head b{font-size:15px}.muscle-map-kicker{font-size:9px;letter-spacing:.19em;color:#ff8128;font-weight:800}.muscle-map-mark{font-size:9px;color:#ff8128;letter-spacing:.1em}
+.muscle-map-views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;align-items:stretch;padding:10px 0 5px}
+.muscle-view{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 78%);border-radius:10px;padding:0 1px}
+.muscle-view>span{font-size:8px;letter-spacing:.16em;color:#8e929a;font-weight:800;margin:2px 0 0}
+.muscle-view .anatomy-svg{height:clamp(190px,54vw,260px);width:100%;max-width:100%;object-fit:contain;overflow:visible}
+.muscle-view:nth-child(2) .anatomy-svg{height:clamp(190px,54vw,260px)}
+.level-muscle-map .anatomy-photo{opacity:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.42))}
+.level-muscle-map .muscle-region{mix-blend-mode:normal}
+.level-muscle-map .muscle-region{fill:url(#muscle-front);stroke:#c2c8d1;stroke-width:1.05;stroke-linejoin:round;opacity:.72;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));cursor:pointer;transition:filter .16s,opacity .16s}
+.level-muscle-map .muscle-region.primary{fill:#ff7417!important;stroke:#ffb06b!important;opacity:.82;filter:drop-shadow(0 0 5px rgba(255,116,23,.65))!important}
+.level-muscle-map .muscle-region.secondary{fill:#f4c323!important;stroke:#ffe28a!important;opacity:.8;filter:drop-shadow(0 0 4px rgba(244,195,35,.45))!important}
+.level-muscle-map .muscle-region:focus{outline:none;filter:drop-shadow(0 0 7px rgba(255,255,255,.8))!important}
+.muscle-map-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 3px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:9px;color:#c2c5cb}
+.muscle-map-legend span{display:flex;align-items:center;gap:5px}.muscle-map-legend .legend-dot{width:8px;height:8px;border-radius:50%}.muscle-map-legend .primary-dot{background:#ff7417}.muscle-map-legend .secondary-dot{background:#f4c323}.muscle-map-legend .inactive-dot{background:#858b96}
+.level-muscle-map .anatomy-caption{font-size:9px;color:#777e89;margin-top:7px}
+@media(max-width:360px){.muscle-map-views{gap:1px}.muscle-view .anatomy-svg,.muscle-view:nth-child(2) .anatomy-svg{height:clamp(180px,57vw,210px)}.muscle-map-legend{gap:8px;font-size:8px}}
+@media(min-width:700px){.muscle-view .anatomy-svg,.muscle-view:nth-child(2) .anatomy-svg{height:280px}}
+
+/* LEVEL 6.10.5 anatomy correction: overlays use each reference PNG's native pixel grid.
+   No legacy mannequin regions are painted over the anatomical illustration. */
+.level-muscle-map .anatomy-svg{display:block;width:100%;height:clamp(190px,54vw,260px);max-width:100%;overflow:visible}
+.level-muscle-map .anatomy-photo{opacity:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.level-muscle-map .muscle-overlay .muscle-region{fill:transparent!important;stroke:transparent!important;opacity:1;filter:none;cursor:pointer;pointer-events:all;transition:fill .15s,stroke .15s,filter .15s}
+.level-muscle-map .muscle-overlay .muscle-region.primary{fill:rgba(255,116,23,.78)!important;stroke:#ffb06b!important;stroke-width:5;opacity:1;filter:drop-shadow(0 0 7px rgba(255,116,23,.72))!important}
+.level-muscle-map .muscle-overlay .muscle-region.secondary{fill:rgba(244,195,35,.76)!important;stroke:#ffe28a!important;stroke-width:5;opacity:1;filter:drop-shadow(0 0 6px rgba(244,195,35,.58))!important}
+.level-muscle-map .muscle-overlay .muscle-region:focus{outline:none;stroke:#fff!important;stroke-width:7;filter:drop-shadow(0 0 8px rgba(255,255,255,.85))!important}

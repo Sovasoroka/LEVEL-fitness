@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "releaseStage": "curated",
+  "exerciseCount": 300,
+  "animatedExerciseCount": 300,
+  "instructionsOnlyCount": 0,
+  "svgFrameCount": 900,
+  "retainedPromptCount": 2,
+  "descriptionStatus": "Russian names, descriptions and four-step localized technique cues are included for all selected records; original source names and instructions are preserved for audit.",
+  "upstream": {
+    "url": "https://github.com/hasaneyldrm/exercises-dataset",
+    "license": "MIT",
+    "scope": "Exercise metadata and instruction text only; no upstream media is distributed."
+  },
+  "curation": "300 selected Flow exercises with original SVG animations. All 75 native LEVEL schematic exercise entries were removed; 33 additional animated Flow records replace them."
+}

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101319">
+<title>LEVEL 6.10.2 — FITNESS SYSTEM</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><div class="brand">LE<span>V</span>EL</div><div class="tag">FITNESS · HEALTH · PROGRESS</div></div>
+  <span class="pill" id="headerProfile" onclick="showPage('profile')">Профиль</span>
+</header>
+
+<main id="app">
+<section class="page active" id="home">
+  <div class="card hero">
+    <div class="between">
+      <div>
+        <div class="muted" style="font-size:12px;letter-spacing:2px">ТВОЙ УРОВЕНЬ</div>
+        <div class="big" id="aiGreeting">Загрузка...</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small" id="aiSuggestion">Анализ...</div>
+      </div>
+    </div>
+    <div style="height:22px;margin:12px 0;opacity:.7;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 17px,rgba(255,122,26,.3) 18px 19px,transparent 20px 34px);background-size:100% 42px"></div>
+    
+    <div class="grid" style="margin-bottom:12px">
+      <div style="background:rgba(0,0,0,0.2);padding:12px;border-radius:12px">
+        <div class="small muted">Шаги</div>
+        <div style="font-size:20px;font-weight:bold" id="todaySteps">0</div>
+        <div class="bar"><i id="stepsBar" style="width:0%"></i></div>
+      </div>
+      <div style="background:rgba(0,0,0,0.2);padding:12px;border-radius:12px">
+        <div class="small muted">Сон</div>
+        <div style="font-size:20px;font-weight:bold" id="todaySleep">0 ч</div>
+        <div class="bar"><i id="sleepBar" style="width:0%"></i></div>
+      </div>
+    </div>
+    <div class="row" style="gap:8px;margin:8px 0 12px">
+      <label for="sleepHours" style="margin:0;white-space:nowrap">Сон прошлой ночью, ч</label>
+      <input id="sleepHours" type="number" min="0" max="24" step="0.5" placeholder="Например, 7.5" style="max-width:125px">
+      <button class="btn smallbtn" onclick="saveSleep()">Сохранить</button>
+    </div>
+    <button class="btn" onclick="smartStartWorkout()" style="width:100%">🏋️ Начать тренировку дня</button>
+    
+  </div>
+
+  
+
+  <div class="grid" style="margin-top:12px">
+    <div class="tile tile-steps" id="stepsTile" onclick="togglePedometer()">
+      <div class="metric">Шагомер</div>
+      <b id="homeSteps">0</b>
+      <div class="small" id="stepsTileHint">Нажми для старта</div>
+    </div>
+    <div class="tile" onclick="showPage('cardio')"><div class="metric">Кардио</div><b id="homeCardio">0 мин</b></div>
+  </div>
+
+  <div class="section">Быстрый доступ</div>
+  <div class="grid">
+    <button class="btn" onclick="showPage('progress')">Мой прогресс →</button>
+    <button class="btn" onclick="showPage('nutrition')">Питание →</button>
+    <button class="btn" onclick="showPage('health')">Здоровье →</button>
+    <button class="btn" onclick="showPage('library')">Библиотека →</button>
+  </div>
+</section>
+
+<section class="page assistant-page" id="assistant">
+  <div class="assistant-hero">
+    <div class="assistant-mark" aria-hidden="true">✦</div>
+    <div class="assistant-hero-copy">
+      <div class="level-core-kicker">ПОМОЩНИК LEVEL</div>
+      <h1>LEVEL AI <span class="assistant-version">6.1</span></h1>
+      <p>Помощь с тренировками, питанием, восстановлением и прогрессом.</p>
+    </div>
+    <span class="assistant-status-pill"><i></i> Готов</span>
+  </div>
+
+  <section class="card level-core-card" id="levelCorePanel" aria-labelledby="levelCoreTitle">
+    <div class="between level-core-heading">
+      <div>
+        <div class="level-core-kicker">ЦЕНТРАЛЬНЫЙ ИНТЕЛЛЕКТ</div>
+        <h2 id="levelCoreTitle">🧠 LEVEL CORE</h2>
+      </div>
+      <span class="level-core-status" id="levelCoreStatus">ЗАПУСК</span>
+    </div>
+    <p id="levelCoreSummary" class="level-core-summary">Собираю показатели и проверяю систему…</p>
+    <div id="levelCoreInsights" class="level-core-insights" aria-live="polite"></div>
+    <div class="row level-core-actions">
+      <button class="btn" onclick="LevelCore.runAnalysis(true)">Провести анализ</button>
+      <button class="btn secondary" onclick="document.getElementById('assistantChatTitle').scrollIntoView({behavior:'smooth'})">Перейти к диалогу</button>
+    </div>
+    <details class="assistant-details">
+      <summary>Активность, задачи и память <span class="details-hint">управление AI</span></summary>
+      <div class="level-agent-console" aria-label="Панель автономного управления">
+      <div class="between level-agent-title">
+        <div><div class="level-core-kicker">AGENT CONTROL</div><h3>Панель активности</h3></div>
+        <span class="pill" id="levelAgentMode">AI AGENT · LOCAL</span>
+      </div>
+      <div class="level-agent-stats">
+        <div class="level-agent-stat"><span>Ожидают решения</span><b id="levelPendingCount">0</b></div>
+        <div class="level-agent-stat"><span>Записей памяти</span><b id="levelMemoryCount">0</b></div>
+        <div class="level-agent-stat"><span>Планов подготовлено</span><b id="levelPlanCount">0</b></div>
+      </div>
+      <div class="between level-agent-subhead"><b>Предложения LEVEL</b><button class="btn smallbtn secondary" onclick="LevelCore.rememberFromPrompt()">＋ Запомнить</button></div>
+      <div id="levelPendingActions" class="level-agent-list"></div>
+      <div class="between level-agent-subhead"><b>Планировщик задач</b><span class="pill"><span id="levelAgentTaskCount">0</span> активных</span></div>
+      <div id="levelAgentTasks" class="level-agent-list"></div>
+      <div class="between level-agent-subhead"><b>Память LEVEL</b><button class="btn smallbtn secondary" onclick="LevelCore.rememberFromPrompt()">＋ Добавить</button></div>
+      <div id="levelAgentMemory" class="level-agent-list"></div>
+      <div class="between level-agent-subhead"><b>Последняя активность</b><button class="btn smallbtn secondary" onclick="LevelCore.renderPanel()">Обновить</button></div>
+      <div id="levelAgentActivity" class="level-agent-activity"></div>
+      <div class="row level-agent-settings">
+        <label class="level-agent-toggle"><input type="checkbox" id="levelProactiveToggle" onchange="LevelCore.setProactive(this.checked)"> Самостоятельно отслеживать изменения</label>
+      </div>
+      </div>
+    </details>
+    <div class="small level-core-footnote">AI использует доступные записи LEVEL. Важные изменения требуют подтверждения; мониторинг работает, пока приложение открыто.</div>
+  </section>
+
+  <div class="card orange-border" id="aiDigestCard" style="display:none; margin-top:12px;">
+      <div class="between" style="margin-bottom:8px">
+        <div class="row" style="gap:6px">
+          <span style="font-size:20px">🧠</span>
+          <b style="color:var(--orange)">LEVEL AI · Совет дня</b>
+        </div>
+        <button class="btn smallbtn secondary" onclick="refreshAIDigest()" style="padding:4px 10px;font-size:11px">↻</button>
+      </div>
+      <div id="aiDigestText" style="line-height:1.5;font-size:14px">Анализирую...</div>
+      <div id="aiDigestActions" style="margin-top:10px"></div>
+    </div>
+
+  <section class="card assistant-chat-card" aria-labelledby="assistantChatTitle">
+    <div class="between assistant-chat-heading">
+      <div>
+        <div class="level-core-kicker">DIRECT COMMUNICATION</div>
+        <h2 id="assistantChatTitle">Диалог с LEVEL AI</h2>
+      </div>
+      <span class="pill">ONLINE / LOCAL + CLOUD</span>
+    </div>
+    <div class="ai-messages" id="aiMessages" aria-live="polite" aria-label="История диалога с LEVEL AI"></div>
+    <div class="row assistant-quick-actions" id="aiQuickActions">
+      <button class="btn secondary smallbtn" onclick="quickAsk('Что мне делать сегодня?')">План на сегодня</button>
+      <button class="btn secondary smallbtn" onclick="quickAsk('Проанализируй мой прогресс за неделю')">Прогресс</button>
+      <button class="btn secondary smallbtn" onclick="quickAsk('Проанализируй моё состояние')">Состояние</button>
+    </div>
+    <div class="row assistant-input-row">
+      <input type="file" id="aiImageInput" accept="image/*" style="display:none" onchange="handleAIImage(this)">
+      <button class="btn assistant-tool-btn" onclick="startVoiceInput()" id="voiceInputBtn" aria-label="Голосовой ввод" title="Голосовой ввод">🎙</button>
+      <button class="btn assistant-tool-btn" onclick="document.getElementById('aiImageInput').click()" aria-label="Добавить изображение" title="Добавить фото">📷</button>
+      <input id="aiTextInput" placeholder="Спроси о тренировках, питании или прогрессе..." style="flex:1" onkeypress="if(event.key==='Enter') sendAIText()">
+      <button class="btn assistant-send-btn" onclick="sendAIText()" aria-label="Отправить сообщение">↑</button>
+    </div>
+    <div class="assistant-voice-row">
+      <label class="assistant-voice-toggle"><input type="checkbox" id="voiceRepliesToggle" onchange="setVoiceReplies(this.checked)"> Озвучивать ответы</label>
+      <span id="voiceInputStatus" class="small" aria-live="polite">Голосовой ввод доступен в поддерживаемом браузере</span>
+      <button class="btn smallbtn secondary assistant-stop-voice" onclick="stopVoiceOutput()" type="button">Остановить звук</button>
+    </div>
+    <div class="small assistant-chat-hint">Голосовой ввод отправляет распознанный текст в поле сообщения. Перед отправкой его можно проверить и изменить.</div>
+  </section>
+</section>
+
+<section class="page" id="workouts">
+  <h1>Тренировки</h1>
+  <div id="sessionBannerContainer"></div>
+  <div id="workoutDashboard"></div>
+  
+  <div class="section">Мои программы</div>
+  <div id="userPrograms"></div>
+  <button class="btn" onclick="createProgramPrompt()" style="width:100%;margin-top:10px">+ Создать программу</button>
+
+  <div class="section" style="margin-top:30px">Стандартная программа</div>
+  <div id="standardPrograms"></div>
+  <button class="btn danger" onclick="restoreUserNotes()" style="width:100%;margin-top:15px;background:rgba(192,57,43,0.2);color:#ff6b6b;border:1px solid rgba(192,57,43,0.5)">Восстановить программу из заметок</button>
+</section>
+
+<section class="page" id="day">
+  <button class="btn" onclick="showPage('workouts')">← Назад</button>
+  <div class="between" style="margin-top:10px">
+    <h1 id="dayTitle" style="margin:0"></h1>
+    <button class="btn danger smallbtn" id="deleteDayBtn" onclick="deleteDayPrompt()" style="display:none">Удалить день</button>
+  </div>
+  <div class="between" style="margin-bottom:12px;margin-top:10px">
+    <span class="small muted" id="daySubtitle"></span>
+    <button class="btn" onclick="startDaySession()">Начать сессию</button>
+  </div>
+  <div id="dayExercises"></div>
+  
+  <div id="editControls" style="display:none; margin-top:15px;">
+    <button class="btn" onclick="openExerciseLibrary()" style="width:100%">+ Добавить упражнение из базы</button>
+  </div>
+</section>
+
+<section class="page" id="exercise">
+  <button class="btn" onclick="returnToDay()">← Назад</button>
+  <h1 id="exerciseTitle"></h1>
+  <div class="grid" style="margin:12px 0">
+    <button class="btn" onclick="openTechnique(currentExercise && currentExercise.name)">📖 Техника</button>
+    <button class="btn" onclick="openTimer(currentExercise && currentExercise.rest)">⏱ Отдых</button>
+  </div>
+  <div id="sessionProgress"></div>
+  <div class="card">
+    <h3>Подходы</h3>
+    <div class="small" id="exerciseTarget"></div>
+    <div class="set-row" style="margin-top:10px"><b>№</b><b>Вес</b><b>Повт.</b></div>
+    <div id="setInputs"></div>
+    <button class="btn" onclick="saveExercise()" style="width:100%;margin-top:15px">Сохранить подход</button>
+  </div>
+</section>
+
+<section class="page" id="library">
+  <button class="btn" onclick="showPage('home')">← Назад</button>
+  <div class="between library-heading"><div><div class="level-core-kicker">ТРЕНИРОВОЧНАЯ БАЗА</div><h1>Упражнения</h1></div><button class="btn smallbtn" onclick="openExerciseCreator()">＋ Моё</button></div>
+  <div class="flow-library-note"><b>300 упражнений в базе</b><span>Все 300 упражнений Flow имеют исходную SVG-анимацию · русские названия, описания и техника выполнения.</span></div>
+  <input id="librarySearch" placeholder="Поиск по названию, мышце или оборудованию..." oninput="renderLibrary()" aria-label="Поиск упражнений">
+  <div class="library-tools">
+    <select id="libraryEquipment" onchange="renderLibrary()" aria-label="Фильтр по оборудованию"><option value="">Любое оборудование</option><option>Штанга</option><option>Гантели</option><option>Тренажёр</option><option>Блок</option><option>Собственный вес</option><option>Эспандер</option><option>Гиря</option><option>Мяч</option><option>Кардио</option><option>Другое</option></select>
+    <button class="btn smallbtn secondary" onclick="openCollections()">Мои подборки</button>
+  </div>
+  <div id="libraryGroups" class="library-groups"></div>
+  <div class="between library-result-head"><span class="small muted" id="libraryCount"></span><button class="text-button" onclick="resetLibraryFilters()">Сбросить</button></div>
+  <div id="libraryList" class="library-list"></div>
+</section>
+
+<section class="page" id="cardio">
+  <button class="btn" onclick="showPage('workouts')">← Назад</button>
+  <h1>Кардио</h1>
+  <div class="card">
+    <label>Минуты</label><input id="cardioMinutes" type="number">
+    <label>Расстояние, км</label><input id="cardioDistance" type="number" step="0.1">
+    <button class="btn" onclick="saveCardio()" style="width:100%;margin-top:9px">Сохранить</button>
+  </div>
+</section>
+
+<section class="page" id="progress">
+  <h1>Мой прогресс</h1>
+  <div class="card level-summary-card">
+    <h3>Общая статистика</h3>
+    <div class="grid" id="trainingSummary"></div>
+    <div class="small muted" id="trainingSummaryHint" style="margin-top:8px">Статистика обновляется по сохранённым тренировкам.</div>
+  </div>
+  <div class="card">
+    <div class="between"><h3>Мои цели</h3><span class="pill" id="goalCount">0 активных</span></div>
+    <div class="grid">
+      <div><label for="goalName">Цель</label><input id="goalName" maxlength="80" placeholder="Например, жим 100 кг"></div>
+      <div><label for="goalTarget">Целевое значение</label><input id="goalTarget" type="number" min="0" step="0.1" placeholder="100"></div>
+      <div><label for="goalUnit">Единица</label><input id="goalUnit" maxlength="20" placeholder="кг, раз, км"></div>
+      <div><label for="goalDeadline">Срок (необязательно)</label><input id="goalDeadline" type="date"></div>
+    </div>
+    <button class="btn" onclick="addGoal()" style="width:100%;margin-top:9px">Добавить цель</button>
+    <div id="goalsList" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>Новый замер</h3>
+    <div class="grid">
+      <div><label>Вес, кг</label><input id="m_weight" type="number" step="0.1"></div>
+      <div><label>Грудь, см</label><input id="m_chest" type="number" step="0.1"></div>
+      <div><label>Талия, см</label><input id="m_waist" type="number" step="0.1"></div>
+      <div><label>Бёдра, см</label><input id="m_hips" type="number" step="0.1"></div>
+    </div>
+    <button class="btn" onclick="saveMeasures()" style="width:100%;margin-top:10px">Сохранить замер</button>
+  </div>
+  <div class="card">
+    <h3>Динамика веса</h3>
+    <canvas id="weightCanvas" width="600" height="200" style="background:#151c26;border-radius:10px;width:100%;display:block"></canvas>
+  </div>
+  <div class="card">
+    <h3>Личные рекорды</h3>
+    <div id="personalRecords"></div>
+  </div>
+</section>
+
+<section class="page" id="history">
+  <button class="btn" onclick="showPage('home')">← Назад</button>
+  <h1>История</h1>
+  <div id="historyList"></div>
+</section>
+
+<section class="page" id="nutrition">
+  <button class="btn" onclick="showPage('home')">← Назад</button>
+  <h1>Питание</h1>
+  <div class="card">
+    <h3>Цели питания на день</h3>
+    <div class="grid">
+      <div><label for="targetCalories">Калории, ккал</label><input id="targetCalories" type="number" min="0" placeholder="Например, 2200"></div>
+      <div><label for="targetProtein">Белки, г</label><input id="targetProtein" type="number" min="0" placeholder="Например, 140"></div>
+      <div><label for="targetFat">Жиры, г</label><input id="targetFat" type="number" min="0" placeholder="Например, 70"></div>
+      <div><label for="targetCarbs">Углеводы, г</label><input id="targetCarbs" type="number" min="0" placeholder="Например, 250"></div>
+    </div>
+    <button class="btn secondary" onclick="saveNutritionTargets()" style="width:100%;margin-top:9px">Сохранить нормы</button>
+  </div>
+  <div class="card">
+    <h3>Сегодня съедено</h3>
+    <div id="foodTotals"></div>
+    <div id="nutritionProgress" style="margin-top:12px"></div>
+    <div id="mealBreakdown" style="margin-top:12px"></div>
+    <button class="btn" onclick="openAI()" style="width:100%;margin-top:10px">📷 Распознать еду через AI</button>
+  </div>
+  <div class="card">
+    <h3>Добавить вручную</h3>
+    <input id="foodName" placeholder="Название">
+    <label for="foodMeal">Приём пищи</label>
+    <select id="foodMeal"><option value="Завтрак">Завтрак</option><option value="Обед">Обед</option><option value="Ужин">Ужин</option><option value="Перекус">Перекус</option></select>
+    <div class="grid">
+      <div><label for="foodCalories">Калории, ккал</label><input id="foodCalories" type="number" min="0" placeholder="Ккал"></div>
+      <div><label for="foodProtein">Белки, г</label><input id="foodProtein" type="number" min="0" step="0.1" placeholder="Белки"></div>
+      <div><label for="foodFat">Жиры, г</label><input id="foodFat" type="number" min="0" step="0.1" placeholder="Жиры"></div>
+      <div><label for="foodCarbs">Углеводы, г</label><input id="foodCarbs" type="number" min="0" step="0.1" placeholder="Углеводы"></div>
+    </div>
+    <button class="btn" onclick="saveFood()" style="width:100%;margin-top:9px">Добавить</button>
+  </div>
+</section>
+
+<section class="page" id="health">
+  <button class="btn" onclick="showPage('home')">← Назад</button>
+  <h1>Здоровье</h1>
+  <div class="card">
+    <h3>Отказ от курения</h3>
+    <label>Дата отказа</label><input id="smokeDate" type="date">
+    <button class="btn" onclick="saveSmokeSettings()" style="width:100%;margin-top:9px">Сохранить</button>
+  </div>
+  <div class="tile" style="margin-top:10px"><div class="metric">Дней без сигарет</div><b id="smokeDays">0</b></div>
+  <div class="card">
+    <h3>Восстановление сегодня</h3>
+    <p class="small">Отмечай субъективное состояние. Это помогает видеть связь самочувствия и тренировочной нагрузки.</p>
+    <div class="grid">
+      <div><label for="recoveryMood">Самочувствие (1–5)</label><select id="recoveryMood"><option value="">Не указано</option><option value="1">1 — очень плохо</option><option value="2">2 — плохо</option><option value="3">3 — обычно</option><option value="4">4 — хорошо</option><option value="5">5 — отлично</option></select></div>
+      <div><label for="recoveryFatigue">Усталость (1–5)</label><select id="recoveryFatigue"><option value="">Не указано</option><option value="1">1 — нет</option><option value="2">2 — небольшая</option><option value="3">3 — умеренная</option><option value="4">4 — высокая</option><option value="5">5 — сильная</option></select></div>
+    </div>
+    <label for="recoveryNote">Заметка (необязательно)</label><input id="recoveryNote" maxlength="180" placeholder="Например, мышцы ещё болят после тренировки">
+    <button class="btn" onclick="saveRecovery()" style="width:100%;margin-top:9px">Сохранить состояние</button>
+    <div id="recoveryHistory" class="small muted" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h1>Настройки</h1>
+  <div class="card">
+    <label>Имя профиля</label><input id="profileName">
+    <button class="btn" onclick="saveProfile()" style="width:100%;margin-top:9px">Сохранить</button>
+  </div>
+  <div class="card orange-border">
+    <h3>🤖 Настройки AI</h3>
+    <p class="small">Рекомендуемый вариант — серверная интеграция через CONFIG.serverUrl. Локальный API-ключ хранится в памяти браузера и подходит только для личного тестирования: не публикуй приложение с таким ключом.</p>
+    <input id="openaiKey" type="password" placeholder="sk-...">
+    <button class="btn" onclick="saveAIKey()" style="width:100%;margin-top:9px">Сохранить ключ</button>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+      <b style="color:var(--orange)">🧠 AI-Советник</b>
+      
+      <div class="between" style="margin-top:10px;padding:8px 0">
+        <div><div>Утренний дайджест</div><div class="small muted">AI-совет дня на главной</div></div>
+        <input type="checkbox" id="toggleDigest" onchange="saveAISettings()" style="width:auto;min-height:0">
+      </div>
+      
+      <div class="between" style="padding:8px 0;border-top:1px solid var(--line)">
+        <div><div>Уведомления</div><div class="small muted">Напоминание о тренировке</div></div>
+        <input type="checkbox" id="toggleNotifications" onchange="saveAISettings()" style="width:auto;min-height:0">
+      </div>
+      
+      <div class="between" style="padding:8px 0;border-top:1px solid var(--line)">
+        <div><div>Советы после подхода</div><div class="small muted">Комментарии AI</div></div>
+        <input type="checkbox" id="togglePostWorkout" onchange="saveAISettings()" style="width:auto;min-height:0">
+      </div>
+      
+      <div class="between" style="padding:8px 0;border-top:1px solid var(--line)">
+        <div><div>Анализ питания</div><div class="small muted">Замечать нехватку овощей</div></div>
+        <input type="checkbox" id="toggleNutrition" onchange="saveAISettings()" style="width:auto;min-height:0">
+      </div>
+      
+      <button class="btn" onclick="forceAIAnalysis()" style="width:100%;margin-top:10px">🧠 Полный анализ сейчас</button>
+      <button class="btn secondary" onclick="enablePush()" style="width:100%;margin-top:8px">🔔 Включить push-уведомления</button>
+      <button class="btn secondary" onclick="testPushLocally()" style="width:100%;margin-top:6px;font-size:12px">Тест уведомления</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Экспорт данных</h3>
+    <button class="btn" onclick="exportCSV()" style="width:100%">Скачать CSV</button>
+    <button class="btn" onclick="exportJSON()" style="width:100%;margin-top:8px">Скачать JSON (Бэкап)</button>
+    <label for="backupImport" style="margin-top:12px">Восстановить из резервной копии</label>
+    <input id="backupImport" type="file" accept="application/json,.json" onchange="importJSONFile(this)">
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="nav"><div class="navin">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Главная</button>
+  <button data-page="workouts" onclick="showPage('workouts')"><span>▣</span>Тренировки</button>
+  <button data-page="assistant" onclick="showPage('assistant')" aria-label="Открыть LEVEL AI"><span aria-hidden="true">✦</span><b>LEVEL AI</b></button>
+  <button data-page="progress" onclick="showPage('progress')"><span>↗</span>Прогресс</button>
+  <button data-page="health" onclick="showPage('health')"><span>♡</span>Здоровье</button>
+  <button data-page="profile" onclick="showPage('profile')"><span>●</span>Профиль</button>
+</div></nav>
+
+
+<div class="custom-modal-overlay" id="customModal">
+  <div class="custom-modal">
+    <h3 id="modalTitle">Заголовок</h3>
+    <input type="text" id="modalInput" style="display:none">
+    <div class="custom-modal-btns">
+      <button class="btn secondary" onclick="closeModal()">Отмена</button>
+      <button class="btn danger" id="modalConfirmBtn">ОК</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="exerciseCreatorModal" onclick="if(event.target===this)closeExerciseCreator()">
+  <div class="overlay-panel exercise-form-panel">
+    <div class="between"><h3 id="exerciseCreatorTitle">Новое упражнение</h3><button class="btn smallbtn" onclick="closeExerciseCreator()">✕</button></div>
+    <label for="customExName">Название</label><input id="customExName" maxlength="60" placeholder="Например, тяга гантели">
+    <label for="customExGroup">Группа мышц</label><select id="customExGroup"><option>Грудь</option><option>Спина</option><option>Плечи</option><option>Бицепс</option><option>Трицепс</option><option>Предплечья</option><option>Ноги</option><option>Ягодицы</option><option>Икры</option><option>Пресс</option><option>Кардио</option><option>Другое</option></select>
+    <label for="customExPrimary">Основные мышцы</label><input id="customExPrimary" maxlength="100" placeholder="Например: широчайшие">
+    <label for="customExSecondary">Вспомогательные мышцы</label><input id="customExSecondary" maxlength="100" placeholder="Например: бицепс, предплечья">
+    <label for="customExEquipment">Оборудование</label><select id="customExEquipment"><option>Без оборудования</option><option>Штанга</option><option>Гантели</option><option>Тренажёр</option><option>Блок</option><option>Собственный вес</option><option>Кардио</option><option>Другое</option></select>
+    <label for="customExDescription">Короткое описание</label><textarea id="customExDescription" rows="2" maxlength="220" placeholder="Для чего упражнение и на что обратить внимание"></textarea>
+    <label for="customExSteps">Техника (коротко, по шагам)</label><textarea id="customExSteps" rows="3" maxlength="350" placeholder="Каждый шаг с новой строки"></textarea>
+    <label for="customExTips">Рекомендация</label><input id="customExTips" maxlength="160" placeholder="Один полезный совет">
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="saveCustomExercise()" style="flex:1">Сохранить упражнение</button><button class="btn secondary" onclick="closeExerciseCreator()">Отмена</button></div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="exerciseCollectionsModal" onclick="if(event.target===this)closeCollections()">
+  <div class="overlay-panel">
+    <div class="between"><h3>Мои подборки</h3><button class="btn smallbtn" onclick="closeCollections()">✕</button></div>
+    <div class="row"><input id="newCollectionName" maxlength="40" placeholder="Название подборки"><button class="btn smallbtn" onclick="createExerciseCollection()">＋</button></div>
+    <div id="exerciseCollectionsList" class="collection-list"></div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="exerciseReplaceModal" onclick="if(event.target===this)closeExerciseReplacements()">
+  <div class="overlay-panel">
+    <div class="between"><h3>Подходящая замена</h3><button class="btn smallbtn" onclick="closeExerciseReplacements()">✕</button></div>
+    <p class="small muted" id="replacementSubtitle"></p>
+    <div id="exerciseReplacementList"></div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="techModal" onclick="if(event.target===this)closeTech()">
+  <div class="overlay-panel">
+    <div class="between"><h3 id="techTitle">Техника</h3><button class="btn smallbtn" onclick="closeTech()">✕</button></div>
+    <div id="techBody"></div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="timerModal" onclick="if(event.target===this)closeTimer()">
+  <div class="overlay-panel" style="text-align:center">
+    <div class="between"><h3>Отдых</h3><button class="btn smallbtn" onclick="closeTimer()">✕</button></div>
+    <div class="timer-big" id="timerClock">00:00</div>
+    <div class="row" style="justify-content:center">
+      <button class="btn smallbtn" onclick="startTimer(60)">1 мин</button>
+      <button class="btn smallbtn" onclick="startTimer(120)">2 мин</button>
+      <button class="btn smallbtn" onclick="startTimer(180)">3 мин</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay-modal" id="exercisePickerModal" onclick="if(event.target===this)closeExercisePicker()">
+  <div class="overlay-panel">
+    <div class="between"><h3>Выберите упражнение</h3><button class="btn smallbtn" onclick="closeExercisePicker()">✕</button></div>
+    <input type="text" id="pickerSearch" placeholder="Поиск..." oninput="renderPickerList()" style="margin-bottom:10px">
+    <div id="pickerList" style="max-height:50vh;overflow-y:auto"></div>
+  </div>
+</div>
+
+<script src="flow-exercises.js"></script>
+<script src="script.js"></script>
+<script src="level-core.js"></script>
+<script>window.addEventListener('load',()=>{try{setLibraryGroup('Анимированные');const animatedCount=Object.values(EXERCISE_DB).filter(x=>x.flowDataset&&x.flowAnimation).length;const instructionsOnly=Object.values(EXERCISE_DB).filter(x=>x.flowDataset&&!x.flowAnimation).length;openTechnique('barbell bench press');setTimeout(()=>{const img=document.getElementById('flowExerciseFrame');const pause=document.getElementById('motionPauseButton');const before=img?.src||'';toggleFlowExerciseMotion();const paused=flowAnimationState?.paused===true;toggleFlowExerciseMotion();toggleFlowExerciseSlow();const slow=flowAnimationState?.slow===true;replayFlowExerciseMotion();document.getElementById('qa-result').textContent=JSON.stringify({ok:true,total:FLOW_EXERCISE_COUNT,animatedCount,instructionsOnly,libraryCount:document.getElementById('libraryCount')?.textContent,modalOpen:document.getElementById('techModal')?.classList.contains('open'),framePath:before,frameLoaded:!!img&&img.complete&&img.naturalWidth>0,pauseButton:!!pause,pausedToggle:paused,slowToggle:slow});},700);}catch(e){document.getElementById('qa-result').textContent=JSON.stringify({ok:false,error:String(e),stack:e.stack});}});</script><pre id="qa-result">RUNNING</pre>
+</body>
+</html>
